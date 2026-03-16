@@ -1,0 +1,22 @@
+version: "3.11.9"
+
+services:
+
+  db:
+    image: postgres:15
+    container_name: pokemon_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: pokemon_db
+    ports:
+      - "5432:5432"
+
+  api:
+    build: .
+    container_name: fastapi_app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
